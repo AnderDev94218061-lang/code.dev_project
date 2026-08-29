@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Leitor de documentos</title>
+    <link rel="stylesheet" href="viewer/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="viewer.js" defer></script>
+  </head>
+  <body>
+    <div id="viewerStatus" class="viewer-status">
+      <span class="loader" aria-hidden="true"></span>
+      <p>Preparando o documento...</p>
+    </div>
+    <main id="canvasContainer" aria-live="polite"></main>
+  </body>
+</html>
+

@@ -1,7 +1,0 @@
-[
-  {
-    "AllowedOrigins": ["https://meu-leitor-da-uf.vercel.app"],
-    "AllowedMethods": ["GET", "HEAD"],
-    "AllowedHeaders": ["Range", "Authorization"]
-  }
-]
