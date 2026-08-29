@@ -1,0 +1,5 @@
+body, html {margin: 0 ; padding: 0; width: 100%; overflow:hidden;background: #121212;} 
+        
+        #canvas-container{ width: 100%; height: 100%; overflow: auto; display: flex; flex-direction: column; align-items: center; }
+    canvas { margin: 10px 0; box-shadow: 0 4px 12px rgba(0,0,0,0.5); }
+        

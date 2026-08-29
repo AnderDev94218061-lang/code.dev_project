@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Digital - Turma UF</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; background-color: #121212; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: white; }
+    
+    .container { display: flex; height: 100vh; }
+    
+    /* Painel Lateral / Autenticação */
+    #sidebar { width: 320px; background: #1e1e1e; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; border-right: 1px solid #333; }
+    h2 { font-size: 20px; margin-top: 0; color: #0070f3; }
+    
+    input, select { width: 100%; padding: 12px; margin: 10px 0 20px 0; border: 1px solid #333; background: #2d2d2d; color: white; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
+    
+    button { background: #0070f3; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; width: 100%; transition: background 0.2s; }
+    button:hover { background: #0060df; }
+    
+    /* Área de Leitura */
+    #main-content { flex: 1; height: 100%; background: #000; position: relative; }
+    iframe { width: 100%; height: 100%; border: none; display: none; }
+    
+    .placeholder { display: flex; height: 100%; align-items: center; justify-content: center; color: #666; text-align: center; padding: 20px; }
+    
+    @media (max-width: 768px) {
+      .container { flex-direction: column; }
+      #sidebar { width: 100%; height: auto; }
+      #main-content { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div id="sidebar">
+      <h2>Área Acadêmica</h2>
+      <p style="color: #aaa; font-size: 13px;">Insira a chave de acesso e selecione a matéria desejada.</p>
+
+      <label for="senhaInput" style="font-size: 12px; color: #888;">Chave de Acesso:</label>
+      <input type="password" id="senhaInput" placeholder="Sua chave...">
+
+      <label for="selectPdf" style="font-size: 12px; color: #888;">Selecione o Material:</label>
+      <select id="selectPdf">
+        <option value="livro-base">Livro Base de Referência (200 MB)</option>
+        <option value="apostila-calculo">Apostila de Cálculo III</option>
+        <option value="fisica-experimental">Guia de Física Experimental</option>
+      </select>
+
+      <button onclick="carregarMaterial()">Abrir Documento</button>
+    </div>
+
+    <div id="main-content">
+      <div id="statusPlaceholder" class="placeholder">
+        <p>Aguardando validação da chave de acesso...</p>
+      </div>
+      <iframe id="leitorPdf"></iframe>
+    </div>
+  </div>
+<!-- Importe o SDK do Supabase antes do seu script -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+
+</script>
+<script src="script.js">
+  
+</script>
+  <script>
+    function carregarMaterial() {
+      const senha = document.getElementById("senhaInput").value.trim();
+      const pdfId = document.getElementById("selectPdf").value;
+
+      if (!senha) {
+        alert("Por favor, digite a chave de acesso.");
+        return;
+      }
+
+      // Armazena a senha temporariamente na sessão do navegador
+      sessionStorage.setItem('token_turma', senha);
+
+      const iframe = document.getElementById("leitorPdf");
+      const placeholder = document.getElementById("statusPlaceholder");
+
+      placeholder.style.display = "none";
+      iframe.style.display = "block";
+      
+      // Aponta para o viewer com o ID selecionado
+      iframe.src = `viewer.html?id=${encodeURIComponent(pdfId)}&t=${Date.now()}`;
+    }
+
+    document.getElementById("senhaInput").addEventListener("keypress", function(e) {
+      if (e.key === "Enter") carregarMaterial();
+    });
+  </script>
+
+</body>
+</html>
