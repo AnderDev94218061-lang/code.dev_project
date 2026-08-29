@@ -1,97 +1,98 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Biblioteca Digital - Turma UF</title>
-  <style>
-    body, html { margin: 0; padding: 0; height: 100%; background-color: #121212; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: white; }
-    
-    .container { display: flex; height: 100vh; }
-    
-    /* Painel Lateral / Autenticação */
-    #sidebar { width: 320px; background: #1e1e1e; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; border-right: 1px solid #333; }
-    h2 { font-size: 20px; margin-top: 0; color: #0070f3; }
-    
-    input, select { width: 100%; padding: 12px; margin: 10px 0 20px 0; border: 1px solid #333; background: #2d2d2d; color: white; border-radius: 6px; font-size: 14px; box-sizing: border-box; }
-    
-    button { background: #0070f3; color: white; border: none; padding: 12px; border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: bold; width: 100%; transition: background 0.2s; }
-    button:hover { background: #0060df; }
-    
-    /* Área de Leitura */
-    #main-content { flex: 1; height: 100%; background: #000; position: relative; }
-    iframe { width: 100%; height: 100%; border: none; display: none; }
-    
-    .placeholder { display: flex; height: 100%; align-items: center; justify-content: center; color: #666; text-align: center; padding: 20px; }
-    
-    @media (max-width: 768px) {
-      .container { flex-direction: column; }
-      #sidebar { width: 100%; height: auto; }
-      #main-content { flex: 1; }
-    }
-  </style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#18231d">
+    <meta property="og:url" content="https://biblibookpdf.netlify.app/">
+    <link rel="canonical" href="https://biblibookpdf.netlify.app/">
+    <title>Biblioteca Acadêmica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <path d="M9 9.5c6.1 0 11.1 1.6 15 4.7v25.3c-3.9-3.2-8.9-4.8-15-4.8V9.5Z"/>
+            <path d="M39 9.5c-6.1 0-11.1 1.6-15 4.7v25.3c3.9-3.2 8.9-4.8 15-4.8V9.5Z"/>
+          </svg>
+        </div>
+        <p class="eyebrow">Acervo reservado</p>
+        <h1 id="page-title">Biblioteca<br>Acadêmica</h1>
+        <p class="intro-copy">Materiais de referência reunidos em um espaço de leitura privado para a turma.</p>
+        <div class="access-note">
+          <span class="status-dot"></span>
+          Acesso exclusivo por convite
+        </div>
+      </section>
 
-  <div class="container">
-    <div id="sidebar">
-      <h2>Área Acadêmica</h2>
-      <p style="color: #aaa; font-size: 13px;">Insira a chave de acesso e selecione a matéria desejada.</p>
+      <section class="workspace">
+        <div id="loginPanel" class="panel login-panel">
+          <div class="panel-heading">
+            <p class="step">Entrada segura</p>
+            <h2>Use sua chave de acesso</h2>
+            <p>A chave é fornecida pelo responsável pelo acervo.</p>
+          </div>
 
-      <label for="senhaInput" style="font-size: 12px; color: #888;">Chave de Acesso:</label>
-      <input type="password" id="senhaInput" placeholder="Sua chave...">
+          <form id="loginForm" novalidate>
+            <label for="accessKey">Chave de acesso</label>
+            <div class="key-field">
+              <input id="accessKey" name="accessKey" type="password" autocomplete="current-password" placeholder="Digite sua chave" required>
+              <button id="toggleKey" class="icon-button" type="button" aria-label="Mostrar chave" aria-pressed="false">
+                <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 6.1c.5-.1.9-.1 1.4-.1 6 0 9.5 6 9.5 6a16 16 0 0 1-2.1 2.8M6.5 7.3C3.9 9.1 2.5 12 2.5 12s3.5 6 9.5 6c1.4 0 2.7-.3 3.8-.8M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+              </button>
+            </div>
+            <p id="loginMessage" class="form-message" role="alert" aria-live="polite"></p>
+            <button id="loginButton" class="primary-button" type="submit">
+              <span>Entrar no acervo</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+            </button>
+          </form>
 
-      <label for="selectPdf" style="font-size: 12px; color: #888;">Selecione o Material:</label>
-      <select id="selectPdf">
-        <option value="livro-base">Livro Base de Referência (200 MB)</option>
-        <option value="apostila-calculo">Apostila de Cálculo III</option>
-        <option value="fisica-experimental">Guia de Física Experimental</option>
-      </select>
+          <p class="privacy-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            A chave é validada de forma segura e não fica salva no navegador.
+          </p>
+        </div>
 
-      <button onclick="carregarMaterial()">Abrir Documento</button>
-    </div>
+        <div id="libraryPanel" class="panel library-panel" hidden>
+          <div class="library-header">
+            <div>
+              <p class="step">Sessão autorizada</p>
+              <h2>Escolha um material</h2>
+            </div>
+            <button id="logoutButton" class="text-button" type="button">Sair</button>
+          </div>
 
-    <div id="main-content">
-      <div id="statusPlaceholder" class="placeholder">
-        <p>Aguardando validação da chave de acesso...</p>
-      </div>
-      <iframe id="leitorPdf"></iframe>
-    </div>
-  </div>
-<!-- Importe o SDK do Supabase antes do seu script -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+          <label for="documentSelect">Material disponível</label>
+          <div class="select-wrap">
+            <select id="documentSelect">
+              <option value="livro-base">Livro Base de Referência</option>
+              <option value="apostila-calculo">Apostila de Cálculo III</option>
+              <option value="fisica-experimental">Guia de Física Experimental</option>
+            </select>
+          </div>
 
-</script>
-<script src="script.js">
-  
-</script>
-  <script>
-    function carregarMaterial() {
-      const senha = document.getElementById("senhaInput").value.trim();
-      const pdfId = document.getElementById("selectPdf").value;
+          <button id="openDocument" class="primary-button" type="button">
+            <span>Abrir documento</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+          </button>
 
-      if (!senha) {
-        alert("Por favor, digite a chave de acesso.");
-        return;
-      }
-
-      // Armazena a senha temporariamente na sessão do navegador
-      sessionStorage.setItem('token_turma', senha);
-
-      const iframe = document.getElementById("leitorPdf");
-      const placeholder = document.getElementById("statusPlaceholder");
-
-      placeholder.style.display = "none";
-      iframe.style.display = "block";
-      
-      // Aponta para o viewer com o ID selecionado
-      iframe.src = `viewer.html?id=${encodeURIComponent(pdfId)}&t=${Date.now()}`;
-    }
-
-    document.getElementById("senhaInput").addEventListener("keypress", function(e) {
-      if (e.key === "Enter") carregarMaterial();
-    });
-  </script>
-
-</body>
+          <div class="reader-frame">
+            <iframe id="documentViewer" title="Leitor de documentos"></iframe>
+            <div id="readerEmpty" class="reader-empty">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 6h19l7 7v29H11V6Z"/><path d="M30 6v8h7M17 23h14M17 29h14M17 35h9"/></svg>
+              <p>Selecione um material para começar a leitura.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
